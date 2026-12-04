@@ -1,0 +1,84 @@
+/* ==========================
+   DESIGN VARIABLES
+========================== */
+
+:root {
+    /* Färger */
+    --color-background: #F6F4F1;
+    --color-text: #171717;
+    --color-accent: #D92532;
+
+    /* GRAFISKA FÄRGACCENTER */
+    --color-pop-red: #E94B35;
+    --color-pop-yellow: #E7D94A;
+    --color-pop-green: #47E935;
+    --color-pop-blue: #3DB7BC;
+    --color-pop-pink: #DB3887;
+
+    /* Typsnitt */
+    --font-heading: "Libre Baskerville", Georgia, serif;
+    --font-body: "Newsreader", Georgia, serif;
+    --font-ui: "Libre Franklin", Arial, sans-serif;
+
+    /* Layout */
+    --page-padding: 1rem;
+    --content-width: 1200px;
+
+    /* Övergångar */
+    --transition: 200ms ease-in-out;
+}
+
+
+/* ==========================
+   FONTS
+========================== */
+
+@font-face {
+    font-family: "Libre Baskerville";
+    src: url("../fonts/libre-baskerville/LibreBaskerville-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Libre Baskerville";
+    src: url("../fonts/libre-baskerville/LibreBaskerville-Italic-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+/* ==========================
+   RESET & BASE
+========================== */
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+
+
+/* ==========================
+   TYPOGRAPHY
+========================== */
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+}
+
+/* Redaktionella texter */
+.ui-text {
+    font-family: var(--font-ui);
+}
