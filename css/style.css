@@ -278,6 +278,188 @@ h3 {
 ========================== */
 
 
+/* ==============================
+   RECORDS PAGE
+============================== */
+
+.records-page {
+    padding: 3rem 2rem 5rem;
+}
+
+/* RECORDS HERO */
+
+.records-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 5rem;
+}
+
+.records-hero-text {
+    max-width: 550px;
+}
+
+.records-hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin: 1rem 0 1.5rem;
+}
+
+.records-hero-text>p:last-child {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.records-hero-image {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+}
+
+.records-hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BLUE OVERLAY */
+
+.records-hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-pop-yellow);
+    opacity: 0.3;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+/* RECORD GRID */
+
+.records-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 3.5rem;
+    row-gap: 5rem;
+}
+
+/* RECORD CARD */
+
+.record-card {
+    min-width: 0;
+}
+
+.record-cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background-color: #e5e0d9;
+}
+
+.record-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms ease;
+}
+
+.record-card:hover .record-cover img {
+    transform: scale(1.04);
+}
+
+/* RECORD INFORMATION */
+
+.record-info {
+    padding-top: 1rem;
+}
+
+.record-genre {
+    display: inline-block;
+    margin: 0 0 .75rem;
+    padding: .35rem .55rem;
+    background-color: var(--color-pop-yellow);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+.record-info h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    line-height: 1.2;
+}
+
+.record-artist {
+    margin: .4rem 0 .8rem;
+    font-family: var(--font-ui);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.record-description {
+    max-width: 400px;
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.record-price {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .records-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .records-page {
+        padding: 2rem 1.25rem 3rem;
+    }
+
+    .records-hero {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .records-hero-text h1 {
+        font-size: 2.7rem;
+    }
+
+    .records-hero-image {
+        order: -1;
+        height: 240px;
+    }
+
+    .records-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .record-info h2 {
+        font-size: 1.7rem;
+    }
+
+    .record-card:not(:last-child) {
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--color-pop-yellow);
+    }
+}
+
 
 /* OM OSS */
 
