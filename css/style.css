@@ -140,6 +140,15 @@ h3 {
     font-family: var(--font-ui);
 }
 
+.eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
 /* ==========================
    HEADER
 ========================== */
@@ -276,19 +285,12 @@ h3 {
 /* ==========================
    MAIN CONTENT
 ========================== */
-
-
-/* ==============================
-   RECORDS PAGE
-============================== */
-
-.records-page {
+.page-content {
     padding: 3rem 2rem 5rem;
 }
 
-/* RECORDS HERO */
-
-.records-hero {
+/* Hero section */
+.hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -296,48 +298,86 @@ h3 {
     margin-bottom: 5rem;
 }
 
-.records-hero-text {
+.hero-text {
     max-width: 550px;
 }
 
-.records-hero-text h1 {
+.hero-text h1 {
     font-size: clamp(2.5rem, 5vw, 4.5rem);
     line-height: 1.1;
     margin: 1rem 0 1.5rem;
 }
 
-.records-hero-text>p:last-child {
+.hero-text>p:last-child {
     font-size: 1.2rem;
     line-height: 1.6;
 }
 
-.records-hero-image {
+.hero-image {
     position: relative;
     width: 100%;
     height: 360px;
     overflow: hidden;
 }
 
-.records-hero-image img {
+.hero-image img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-/* BLUE OVERLAY */
-
-.records-hero-image::after {
+.hero-image::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: var(--color-pop-yellow);
+    background-color: var(--hero-overlay-color);
     opacity: 0.3;
     mix-blend-mode: multiply;
     pointer-events: none;
 }
 
-/* RECORD GRID */
+/* Color overlays */
+.hero--yellow {
+    --hero-overlay-color: var(--color-pop-yellow);
+}
+
+.hero--blue {
+    --hero-overlay-color: var(--color-pop-blue);
+}
+
+.hero--pink {
+    --hero-overlay-color: var(--color-pop-pink);
+}
+
+.hero--green {
+    --hero-overlay-color: var(--color-pop-green);
+}
+
+@media (max-width: 600px) {
+    .page-content {
+        padding: 2rem 1.25rem 3rem;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2.7rem;
+    }
+
+    .hero-image {
+        order: -1;
+        height: 240px;
+    }
+}
+
+/* ==============================
+   RECORDS PAGE
+============================== */
 
 .records-grid {
     display: grid;
@@ -346,7 +386,7 @@ h3 {
     row-gap: 5rem;
 }
 
-/* RECORD CARD */
+/* Record card */
 
 .record-card {
     min-width: 0;
@@ -371,7 +411,7 @@ h3 {
     transform: scale(1.04);
 }
 
-/* RECORD INFORMATION */
+/* Record info */
 
 .record-info {
     padding-top: 1rem;
@@ -426,25 +466,6 @@ h3 {
 }
 
 @media (max-width: 600px) {
-    .records-page {
-        padding: 2rem 1.25rem 3rem;
-    }
-
-    .records-hero {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-    }
-
-    .records-hero-text h1 {
-        font-size: 2.7rem;
-    }
-
-    .records-hero-image {
-        order: -1;
-        height: 240px;
-    }
-
     .records-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
@@ -464,22 +485,9 @@ h3 {
 /* OM OSS */
 
 /* Introduktion */
-.about-page {
-    padding: 3rem 2rem;
-}
-
 .about-intro {
     max-width: 760px;
     margin-bottom: 5rem;
-}
-
-.eyebrow {
-    font-family: var(--font-ui);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-accent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 
 .about-intro h1 {
@@ -633,10 +641,6 @@ h3 {
 
 /* Mobil */
 @media (max-width: 600px) {
-    .about-page {
-        padding: 2rem 1.25rem;
-    }
-
     .about-intro {
         margin-bottom: 3rem;
     }
