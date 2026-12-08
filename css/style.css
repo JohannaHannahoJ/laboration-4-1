@@ -372,9 +372,7 @@ h3 {
     }
 }
 
-/* ==============================
-   RECORDS PAGE
-============================== */
+/* SKIVOR */
 
 .records-grid {
     display: grid;
@@ -478,24 +476,237 @@ h3 {
     }
 }
 
+/* NYHETER */
 
-/* OM OSS */
-
-/* Introduktion */
-.about-intro {
-    max-width: 760px;
-    margin-bottom: 5rem;
+.news-page {
+    padding: 3rem 2rem 5rem;
+    background-color: #F6F4F1;
 }
 
-.about-intro h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+/* nyhetssektion */
+
+.news-header {
+    max-width: 850px;
+    margin: 0 auto 4rem;
+    text-align: center;
+}
+
+.news-header h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.05;
+    margin: 1rem 0 1.5rem;
+}
+
+.news-header > p:last-child {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+
+/* Main nyhet */
+
+.news-feature {
+    max-width: 1200px;
+    margin: 0 auto 6rem;
+    border-top: 1px solid var(--color-text);
+    border-bottom: 1px solid var(--color-text);
+    padding: 2rem 0;
+}
+
+.news-feature-link {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 3rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.news-feature-image {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.news-feature-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 400ms ease;
+}
+
+.news-feature-content {
+    padding: 2rem;
+}
+
+.news-category {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.news-feature-content h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
     margin: 1rem 0;
 }
 
-.about-intro p {
-    line-height: 1.6;
+.news-ingress {
     font-size: 1.15rem;
+    line-height: 1.6;
 }
+
+
+/* Fler nyheter */
+
+.news-section {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.news-section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--color-text);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+.news-section-heading h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin: 0;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.news-teaser {
+    min-width: 0;
+}
+
+.news-teaser-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.news-teaser-image {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.news-teaser-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+}
+
+.news-teaser-content h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0.75rem 0;
+    transition: color var(--transition);
+}
+
+.news-teaser-content .news-ingress {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+/* Interaktion */
+.news-feature-link,
+.news-teaser-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.news-feature-link:hover .news-feature-image img,
+.news-teaser-link:hover .news-teaser-image img {
+    transform: scale(1.02);
+}
+
+.news-feature-link:hover h2,
+.news-teaser-link:hover h3 {
+    color: var(--color-accent);
+}
+
+.news-read-more {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition);
+}
+
+.news-feature-link:hover .news-read-more,
+.news-teaser-link:hover .news-read-more {
+    border-color: var(--color-accent);
+}
+
+.news-feature-link:focus-visible,
+.news-teaser-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .news-feature-link {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .news-feature-content {
+        padding: 1rem 0;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .news-page {
+        padding: 2rem 1.25rem 3rem;
+    }
+
+    .news-header {
+        text-align: left;
+        margin-bottom: 3rem;
+    }
+
+    .news-feature {
+        margin-bottom: 4rem;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .news-section-heading {
+        display: block;
+    }
+}
+
+/* OM OSS */
 
 /* Team */
 .team-section h2 {
